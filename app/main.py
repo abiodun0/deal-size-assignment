@@ -6,6 +6,7 @@ from redis import asyncio as aioredis
 
 from app.config import settings
 from app.db import init_db, engine
+from app.routers.events import router as events_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -21,6 +22,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.include_router(events_router)
 
 @app.get("/api/v1/health")
 async def health():
